@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My QR Code Maker</title>
+  <style>
+    body {
+        background-color: azure;
+        font-family: Arial, Helvetica, sans-serif ;
+        font-size: medium;
+        align-items: center;
+       }
+
+    button{
+        border: 1px;
+        padding: 10px;
+        border-radius: 36px;
+        border-color: green;
+    }
+
+    div {
+        align-content: center;
+        background-color: lightgray;
+        align-self: center;
+        align-items: center;
+    }
+    input {
+        align-self: center;
+    }
+
+    
+  </style>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+  <h1>QR Code Maker</h1>
+
+  
+  <input id="myText" placeholder="Type something">
+
+  
+  <button onclick="makeQR()">Make QR Code</button>
+
+ 
+  <div id="myQR"></div>
+
+  <script>
+    function makeQR() {
+      var words = document.getElementById("myText").value;
+
+      
+      document.getElementById("myQR").innerHTML = "";
+
+    
+      new QRCode(document.getElementById("myQR"), words);
+    }
+  </script>
+</body>
+</html>
